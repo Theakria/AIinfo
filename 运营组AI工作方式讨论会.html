@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>用户运营组 · AI 工作方式讨论会</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --jd-red:#E1251B;
+    --jd-red-soft:rgba(225,37,27,.08);
+    --jd-red-line:rgba(225,37,27,.20);
+    --amber:#F5803E;
+    --ink:#15171A;
+    --ink-2:#565C64;
+    --ink-3:#9AA0A6;
+    --paper:#F5F6F8;
+    --surface:#FFFFFF;
+    --line:#E7E8EB;
+    --line-strong:#D8DADE;
+    --mono:"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    --cn:"PingFang SC","Microsoft YaHei","Hiragino Sans GB","Source Han Sans SC","Noto Sans SC",-apple-system,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:var(--cn);background:var(--paper);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+
+  .slide{max-width:1120px;margin:0 auto;padding:104px 48px;border-bottom:1px solid var(--line);}
+  .slide:last-of-type{border-bottom:none;}
+
+  .eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:.04em;color:var(--jd-red);display:inline-flex;align-items:center;gap:10px;margin-bottom:22px;}
+  .eyebrow::before{content:"";width:24px;height:2px;background:var(--jd-red);display:inline-block;}
+
+  h2.head{font-size:clamp(26px,3.6vw,40px);font-weight:800;letter-spacing:-.01em;line-height:1.22;margin-bottom:18px;}
+  .lede{font-size:clamp(15px,1.5vw,17px);color:var(--ink-2);max-width:700px;}
+
+  .kicker{margin-top:40px;padding:18px 22px;border-left:3px solid var(--jd-red);background:var(--jd-red-soft);font-size:15px;color:var(--ink);border-radius:0 6px 6px 0;}
+  .kicker b{font-weight:700;}
+
+  /* discussion prompt block */
+  .talk{margin-top:36px;border:1.5px dashed var(--line-strong);border-radius:12px;padding:22px 24px;background:var(--surface);}
+  .talk .tlab{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--jd-red);font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+  .talk .tlab::before{content:"//";opacity:.6;}
+  .talk p{font-size:15.5px;color:var(--ink);}
+  .talk p b{color:var(--jd-red);font-weight:700;}
+
+  /* ---------- cover ---------- */
+  .cover{min-height:100vh;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:var(--paper);}
+  .cover::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent,transparent 39px,rgba(21,23,26,1) 39px,rgba(21,23,26,1) 40px),repeating-linear-gradient(0deg,transparent,transparent 39px,rgba(21,23,26,1) 39px,rgba(21,23,26,1) 40px);opacity:.025;pointer-events:none;}
+  .cover-inner{max-width:1120px;width:100%;margin:0 auto;padding:0 48px;position:relative;z-index:1;}
+  .cover .tag{font-family:var(--mono);font-size:13px;letter-spacing:.06em;color:var(--ink-2);margin-bottom:36px;display:flex;align-items:center;gap:12px;}
+  .cover .tag .dot{width:7px;height:7px;border-radius:50%;background:var(--jd-red);display:inline-block;}
+  .cover h1{font-size:clamp(38px,7vw,82px);font-weight:800;line-height:1.08;letter-spacing:-.02em;margin-bottom:8px;}
+  .cover h1 .acc{color:var(--jd-red);}
+  .cover .sub{font-size:clamp(15px,1.7vw,19px);color:var(--ink-2);max-width:680px;margin-top:24px;line-height:1.55;}
+  .cover .sub b{color:var(--ink);font-weight:600;}
+
+  .strip{margin-top:52px;display:flex;align-items:center;gap:clamp(18px,4vw,40px);flex-wrap:wrap;}
+  .strip .block{display:flex;flex-direction:column;gap:10px;}
+  .strip .lab{font-family:var(--mono);font-size:12px;letter-spacing:.05em;color:var(--ink-3);}
+  .grid6{display:grid;grid-template-columns:repeat(3,16px);gap:7px;}
+  .grid6 i{width:16px;height:16px;background:var(--line-strong);border-radius:3px;display:block;}
+  .arrow{font-family:var(--mono);font-size:30px;color:var(--jd-red);font-weight:500;transform:translateY(-6px);}
+  .skillbox{width:58px;height:58px;border-radius:10px;border:2px solid var(--jd-red);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:13px;font-weight:700;color:var(--jd-red);position:relative;}
+  .skillbox::after{content:"";position:absolute;inset:-7px;border-radius:14px;border:1px solid var(--jd-red-line);animation:pulse 2.6s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:.25;transform:scale(1);}50%{opacity:.7;transform:scale(1.06);}}
+  .scrollhint{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--ink-3);z-index:1;}
+
+  /* ---------- 01 stat cards ---------- */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:44px;}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:26px 24px;}
+  .stat .num{font-family:var(--mono);font-size:clamp(34px,5vw,46px);font-weight:700;color:var(--jd-red);line-height:1;letter-spacing:-.02em;}
+  .stat .num small{font-size:18px;color:var(--ink-3);font-weight:500;}
+  .stat .cap{margin-top:14px;font-size:14px;color:var(--ink-2);}
+  .stat .cap b{color:var(--ink);font-weight:700;}
+
+  .srcnote{margin-top:14px;font-family:var(--mono);font-size:11px;color:var(--ink-3);letter-spacing:.02em;}
+
+  /* mapping grid (6 work × replaceability) */
+  .mapgrid{margin-top:40px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface);}
+  .mrow{display:grid;grid-template-columns:150px 1fr 88px;gap:18px;padding:16px 22px;border-bottom:1px solid var(--line);align-items:center;}
+  .mrow:last-child{border-bottom:none;}
+  .mrow.hdr{background:#FAFAFB;font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--ink-3);text-transform:uppercase;padding:12px 22px;}
+  .mrow .w{font-weight:700;font-size:15px;}
+  .mrow .ai{font-size:13.5px;color:var(--ink-2);}
+  .lvl{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.04em;padding:4px 9px;border-radius:5px;text-align:center;white-space:nowrap;}
+  .lvl.high{background:var(--jd-red-soft);color:var(--jd-red);}
+  .lvl.mid{background:#F1F2F4;color:var(--ink-2);}
+
+  /* ---------- 02 maturity ladder ---------- */
+  .ladder{margin-top:44px;display:flex;flex-direction:column;gap:12px;}
+  .rung{display:grid;grid-template-columns:64px 1fr;gap:20px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px 24px;position:relative;transition:transform .25s ease,border-color .25s ease;}
+  .rung:hover{transform:translateX(4px);}
+  .rung .lv{font-family:var(--mono);font-weight:700;font-size:22px;color:var(--ink-3);}
+  .rung .rt{font-size:18px;font-weight:800;margin-bottom:6px;}
+  .rung .rd{font-size:14px;color:var(--ink-2);}
+  .rung .next{margin-top:12px;font-size:14px;color:var(--ink);}
+  .rung .next b{color:var(--jd-red);font-weight:700;}
+  .rung .tools{margin-top:12px;display:flex;flex-wrap:wrap;gap:7px;}
+  .rung .tools .tc{font-family:var(--mono);font-size:11px;color:var(--ink-2);border:1px solid var(--line-strong);border-radius:999px;padding:4px 10px;}
+  .rung.top{border-color:var(--jd-red-line);background:var(--jd-red-soft);}
+  .rung.top .lv{color:var(--jd-red);}
+  .rung.top .tools .tc{border-color:var(--jd-red-line);color:var(--jd-red);}
+
+  /* ---------- 工具 client cards ---------- */
+  .clients{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:44px;}
+  .client{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:26px 24px;display:flex;flex-direction:column;transition:transform .25s ease,box-shadow .25s ease;}
+  .client:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(21,23,26,.06);}
+  .client.rec{border-color:var(--jd-red-line);}
+  .client .ctag{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.05em;color:var(--ink-3);margin-bottom:16px;border:1px solid var(--line-strong);border-radius:5px;padding:4px 9px;align-self:flex-start;}
+  .client.rec .ctag{color:var(--jd-red);border-color:var(--jd-red-line);background:var(--jd-red-soft);}
+  .client h3{font-size:19px;font-weight:800;margin-bottom:8px;}
+  .client p{font-size:14px;color:var(--ink-2);flex:1;}
+  .client .clink{margin-top:16px;font-family:var(--mono);font-size:12px;color:var(--jd-red);text-decoration:none;border-top:1px dashed var(--line-strong);padding-top:14px;word-break:break-all;}
+  .client .clink:hover{text-decoration:underline;}
+  .client .pin{margin-top:16px;border-top:1px dashed var(--jd-red-line);padding-top:14px;font-size:13px;color:var(--jd-red);font-weight:700;line-height:1.5;}
+
+  /* ---------- 03 pipeline ---------- */
+  .pipe{margin-top:44px;display:flex;align-items:stretch;flex-wrap:wrap;gap:10px;}
+  .node{flex:1;min-width:130px;background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:18px 16px;text-align:center;position:relative;display:flex;flex-direction:column;justify-content:center;gap:6px;}
+  .node .ni{font-family:var(--mono);font-size:11px;color:var(--ink-3);letter-spacing:.04em;}
+  .node .nt{font-size:15px;font-weight:700;line-height:1.3;}
+  .node.key{border-color:var(--jd-red);background:#fff;}
+  .node.key .nt{color:var(--jd-red);}
+  .node.gate{border-color:var(--jd-red);background:var(--jd-red);}
+  .node.gate .nt,.node.gate .ni{color:#fff;}
+  .node.gate .ni{opacity:.8;}
+  .pipe .sep{display:flex;align-items:center;color:var(--jd-red);font-family:var(--mono);font-size:18px;flex:0 0 auto;}
+
+  .points{margin-top:40px;}
+  .pt-row{display:grid;grid-template-columns:30px 1fr;gap:16px;padding:16px 0;border-top:1px solid var(--line);font-size:15px;}
+  .pt-row .pn{font-family:var(--mono);color:var(--jd-red);font-weight:700;}
+  .pt-row b{font-weight:700;}
+  .pt-row .em{color:var(--jd-red);}
+
+  /* ---------- 04 discussion ---------- */
+  .qlist{margin-top:42px;display:flex;flex-direction:column;gap:14px;}
+  .q{display:grid;grid-template-columns:48px 1fr;gap:18px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px 24px;transition:border-color .25s ease,transform .25s ease;}
+  .q:hover{border-color:var(--jd-red-line);transform:translateX(4px);}
+  .q .qn{font-family:var(--mono);font-size:24px;font-weight:700;color:var(--jd-red);padding-top:2px;}
+  .q .qt{font-size:16.5px;font-weight:700;line-height:1.4;}
+  .q .qt span{color:var(--ink-2);font-weight:400;display:block;font-size:14px;margin-top:6px;}
+  .q.spot{border-color:var(--jd-red-line);background:var(--jd-red-soft);}
+  .q .sub-pts{margin-top:10px;display:flex;flex-direction:column;gap:6px;}
+  .q .sub-pts .sp{font-size:13.5px;color:var(--ink-2);padding-left:16px;position:relative;}
+  .q .sub-pts .sp::before{content:"→";position:absolute;left:0;color:var(--jd-red);font-family:var(--mono);}
+  .q .sub-pts .sp b{color:var(--ink);font-weight:700;}
+
+  .endline{margin-top:48px;font-size:clamp(20px,2.6vw,28px);font-weight:800;line-height:1.4;letter-spacing:-.01em;}
+  .endline .acc{color:var(--jd-red);}
+
+  footer{max-width:1120px;margin:0 auto;padding:34px 48px 60px;font-family:var(--mono);font-size:12px;color:var(--ink-3);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+
+  /* nav */
+  .nav{position:fixed;right:28px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px;z-index:50;}
+  .nav a{display:flex;align-items:center;gap:10px;justify-content:flex-end;text-decoration:none;color:var(--ink-3);font-family:var(--mono);font-size:11px;letter-spacing:.04em;}
+  .nav a .lbl{opacity:0;transform:translateX(6px);transition:opacity .2s,transform .2s;white-space:nowrap;}
+  .nav a:hover .lbl,.nav a.active .lbl{opacity:1;transform:translateX(0);}
+  .nav a .nd{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--line-strong);background:transparent;transition:all .2s;}
+  .nav a:hover .nd{border-color:var(--jd-red);}
+  .nav a.active{color:var(--jd-red);}
+  .nav a.active .nd{background:var(--jd-red);border-color:var(--jd-red);transform:scale(1.15);}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);}
+  .reveal.in{opacity:1;transform:none;}
+
+  @media(max-width:920px){
+    .nav{display:none;}
+    .slide{padding:80px 28px;}
+    .cover-inner{padding:0 28px;}
+    .stats{grid-template-columns:1fr;}
+    .clients{grid-template-columns:1fr;}
+    .pipe{flex-direction:column;}
+    .pipe .sep{transform:rotate(90deg);justify-content:center;padding:2px 0;}
+    .node{min-width:0;}
+    footer{padding:30px 28px 48px;}
+  }
+  @media(max-width:540px){
+    .mrow{grid-template-columns:1fr;gap:8px;}
+    .mrow.hdr{display:none;}
+    .mrow .lvl{justify-self:start;}
+    .rung{grid-template-columns:1fr;gap:8px;}
+    .q{grid-template-columns:36px 1fr;gap:14px;padding:18px;}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;}
+    .reveal{opacity:1;transform:none;transition:none;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="章节导航">
+  <a href="#cover" data-s="cover"><span class="lbl">封面</span><span class="nd"></span></a>
+  <a href="#s1" data-s="s1"><span class="lbl">01 启发</span><span class="nd"></span></a>
+  <a href="#s2" data-s="s2"><span class="lbl">02 定位</span><span class="nd"></span></a>
+  <a href="#stools" data-s="stools"><span class="lbl">工具</span><span class="nd"></span></a>
+  <a href="#s3" data-s="s3"><span class="lbl">03 收口</span><span class="nd"></span></a>
+  <a href="#s4" data-s="s4"><span class="lbl">04 讨论</span><span class="nd"></span></a>
+</nav>
+
+<!-- cover -->
+<header class="cover" id="cover">
+  <div class="cover-inner">
+    <div class="tag reveal"><span class="dot"></span>用户运营组 · AI 工作方式讨论会</div>
+    <h1 class="reveal">从「重复劳动」<br>到 <span class="acc">调试 Skill</span></h1>
+    <p class="sub reveal">重复劳动被 AI 替换,已经是确定的趋势。<br>这场讨论,想和大家一起把三件事想清楚:<b>我们能替换什么 · 我们现在在哪 · 怎么走到「能用」</b>。</p>
+    <div class="strip reveal">
+      <div class="block"><span class="lab">今天 · 重复劳动</span><div class="grid6"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      <div class="arrow">&rarr;</div>
+      <div class="block"><span class="lab">以终为始 · 资产</span><div class="skillbox">Skill</div></div>
+    </div>
+  </div>
+  <div class="scrollhint reveal">向下滚动 ↓</div>
+</header>
+
+<!-- 01 启发 -->
+<section class="slide" id="s1">
+  <div class="reveal">
+    <div class="eyebrow">01 / 现状 · 启发</div>
+    <h2 class="head">我们的重复劳动,行业里已经在被替换</h2>
+    <p class="lede">先不焦虑,先看清楚。外面已经发生的事,决定了我们是主动改,还是被动等。</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat reveal">
+      <div class="num">95<small>%</small></div>
+      <div class="cap"><b>保险理赔处理岗</b>的任务,行业测算可自动化的比例 —— 这是离我们最近的参照。</div>
+    </div>
+    <div class="stat reveal">
+      <div class="num">33<small>% / 94%</small></div>
+      <div class="cap">AI 理论上能做 <b>94%</b> 的电脑类工作,但真实业务里目前只能稳定交付约 <b>33%</b>。中间这段落差,就是「<b>能用</b>」两个字。</div>
+    </div>
+    <div class="stat reveal">
+      <div class="num">15<small>–30%</small></div>
+      <div class="cap">同一岗位里,带 <b>AI 技能</b>的人,平均能拿到 <b>15%–30%</b> 的薪资溢价 —— 会不会用,正在变成实打实的差距。</div>
+    </div>
+  </div>
+  <div class="srcnote reveal">// 数据来源:公开行业测算(知乎研究汇编)· Anthropic 2026 报告 · PwC / Lightcast 薪资统计,仅作讨论参考</div>
+
+  <div class="mapgrid reveal" style="margin-top:44px">
+    <div class="mrow hdr"><span>我们的日常工作</span><span>行业里 AI 已经在做的</span><span>替换面</span></div>
+    <div class="mrow"><span class="w">写 PRD</span><span class="ai">起草结构化文档、初级文案,人改终稿</span><span class="lvl high">高</span></div>
+    <div class="mrow"><span class="w">做配置</span><span class="ai">规则密集、可被 Agent 端到端跑的流程</span><span class="lvl high">高</span></div>
+    <div class="mrow"><span class="w">审核素材</span><span class="ai">合规 / 文案初筛自动化,人定终审</span><span class="lvl high">高</span></div>
+    <div class="mrow"><span class="w">盯数据</span><span class="ai">报表统计、取数自动化(复杂归因仍靠人)</span><span class="lvl mid">中高</span></div>
+    <div class="mrow"><span class="w">项目管理</span><span class="ai">自动纪要、进度追踪、对齐提醒</span><span class="lvl mid">中</span></div>
+    <div class="mrow"><span class="w">画素材图 &amp; 文案</span><span class="ai">AIGC 素材生成已经成熟</span><span class="lvl high">高</span></div>
+  </div>
+
+  <div class="kicker reveal">定个调:这一轮不是「AI 取代人」,是 <b>「会用 AI 的人,取代不会用的人」</b>。替换是确定的,主动权还在我们手里。</div>
+
+  <div class="talk reveal">
+    <div class="tlab">现场讨论</div>
+    <p>对照自己的一周,各自列出 <b>最花时间、又最重复</b> 的 3 件事 —— 哪几件,今天的工具其实已经能替你做掉一大半?</p>
+  </div>
+</section>
+
+<!-- 02 定位 -->
+<section class="slide" id="s2">
+  <div class="reveal">
+    <div class="eyebrow">02 / 我们在哪</div>
+    <h2 class="head">先搞清楚:每个人在 AI 这条曲线的哪一层</h2>
+    <p class="lede">「大部分人不会用」太笼统。分了层,才知道各自下一步该补什么。我也不清楚大家具体在哪 —— 这页就是让大家对号入座的。</p>
+  </div>
+
+  <div class="ladder">
+    <div class="rung reveal">
+      <div class="lv">L0</div>
+      <div>
+        <div class="rt">没用过 / 偶尔试试</div>
+        <div class="rd">基本没把 AI 放进工作,凭印象觉得「没啥用」。</div>
+        <div class="next">下一步 → <b>先用起来。</b>挑任意一个高频场景,完整跑一次。</div>
+        <div class="tools"><span class="tc">灵境 AI 创作</span><span class="tc">JoyClaw(京 me)</span></div>
+      </div>
+    </div>
+    <div class="rung reveal">
+      <div class="lv">L1</div>
+      <div>
+        <div class="rt">当搜索框用</div>
+        <div class="rd">问一句答一句,用完即走,什么也没沉淀下来。</div>
+        <div class="next">下一步 → <b>用进日常。</b>固定 2–3 个场景(起草 / 初审 / 出素材),把这两个工具用到肌肉记忆。</div>
+        <div class="tools"><span class="tc">灵境 AI 创作</span><span class="tc">JoyClaw(京 me)</span></div>
+      </div>
+    </div>
+    <div class="rung reveal">
+      <div class="lv">L2</div>
+      <div>
+        <div class="rt">嵌入工作流</div>
+        <div class="rd">AI 已是某些环节的固定一步,能写出比较稳的提示。</div>
+        <div class="next">下一步 → <b>开始沉淀。</b>把反复用的提示 / 流程,固化成可复用的 skill,而不是每次重写。</div>
+        <div class="tools"><span class="tc">JoyAgent 知识库</span><span class="tc">JoyAgent 记忆</span></div>
+      </div>
+    </div>
+    <div class="rung top reveal">
+      <div class="lv">L3</div>
+      <div>
+        <div class="rt">会建 / 会调 Skill</div>
+        <div class="rd">能把一类工作做成 skill,持续调优,还能带得动别人。</div>
+        <div class="next">下一步 → <b>产品化。</b>把 skill 上 JoyAgent,过评审,变成全组都能调的能力。</div>
+        <div class="tools"><span class="tc">JoyAgent 智能体</span><span class="tc">JoyCode</span><span class="tc">Claude Code</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="talk reveal">
+    <div class="tlab">现场讨论</div>
+    <p>各自报一下自己大概在哪层(不记名也行)。然后定一件事:我们组的重心,现在该压在 <b>「把多数人从 L1 拉到 L2」</b>,还是 <b>「先扶起几个 L3」</b>?</p>
+  </div>
+</section>
+
+<!-- 工具 · 推荐客户端 -->
+<section class="slide" id="stools">
+  <div class="reveal">
+    <div class="eyebrow">工具 · 当下用哪几个</div>
+    <h2 class="head">日常就开这几个,别再乱装</h2>
+    <p class="lede">不贪多,按场景分工:出设计找 zero,做素材用灵境,日常都压到 JoyClaw —— 而且后续能力,最终也在 JoyClaw 收口。</p>
+  </div>
+
+  <div class="clients">
+    <div class="client reveal">
+      <span class="ctag">偏专业</span>
+      <h3>zero</h3>
+      <p>搓设计稿、原型图。需要出设计 / 原型的场景用它,比通用工具更对口。</p>
+      <a class="clink" href="https://joyspace.jd.com/pages/vRv7VePBKsgJLiRFYTiF" target="_blank" rel="noopener">joyspace.jd.com →</a>
+    </div>
+    <div class="client rec reveal">
+      <span class="ctag">推荐</span>
+      <h3>灵境 AI 创作平台</h3>
+      <p>素材图、活动文案、AIGC 创作。运营素材生产的主力工具。</p>
+    </div>
+    <div class="client rec reveal">
+      <span class="ctag">推荐 · 能力收口</span>
+      <h3>JoyClaw(京 me)</h3>
+      <p>日常助手:起草、初审、查信息、理思路,嵌进每天的工作节奏。</p>
+      <div class="pin">→ 后续 skill 沉淀出的能力,最终都在这里收口,供日常调用。</div>
+    </div>
+  </div>
+
+  <div class="kicker reveal">一句话:<b>出设计用 zero,做素材用灵境,其余日常都压到 JoyClaw。</b>先把这套用顺,再谈建 skill。</div>
+</section>
+
+<!-- 03 收口 -->
+<section class="slide" id="s3">
+  <div class="reveal">
+    <div class="eyebrow">03 / 路径收口</div>
+    <h2 class="head">真正的终点:Skill 上 JoyAgent,过评审,必须「能用」</h2>
+    <p class="lede">装 Claude Code、Codex,不等于产出。工具是给「建 skill」用的 —— 但 skill 得走完一整条路,才算数。</p>
+  </div>
+
+  <div class="pipe reveal">
+    <div class="node"><span class="ni">起点</span><span class="nt">重复劳动</span></div>
+    <div class="sep">&rarr;</div>
+    <div class="node"><span class="ni">沉淀</span><span class="nt">做成 Skill</span></div>
+    <div class="sep">&rarr;</div>
+    <div class="node key"><span class="ni">上线</span><span class="nt">JoyAgent</span></div>
+    <div class="sep">&rarr;</div>
+    <div class="node gate"><span class="ni">关口</span><span class="nt">老板评审</span></div>
+    <div class="sep">&rarr;</div>
+    <div class="node key"><span class="ni">标准</span><span class="nt">能用</span></div>
+    <div class="sep">&rarr;</div>
+    <div class="node"><span class="ni">放大</span><span class="nt">全组复用</span></div>
+  </div>
+
+  <div class="points">
+    <div class="pt-row reveal"><span class="pn">1</span><div><b>工具 ≠ 资产。</b>装了一堆客户端、手里却没有 skill,等于零。<span class="em">先想清楚要沉淀什么 skill,再选工具</span> —— 现在很多人是反的。</div></div>
+    <div class="pt-row reveal"><span class="pn">2</span><div><b>两端收口:建在 JoyAgent,用在 JoyClaw。</b>skill 不能停在个人电脑里 —— 在 JoyAgent 上做成能跑、能共享的智能体,再把能力收口到 JoyClaw(京 me),让组里人人日常就能调。</div></div>
+    <div class="pt-row reveal"><span class="pn">3</span><div><b>评审只看一件事:能不能真用。</b>呼应那组数据 —— 理论 94%、真实 33%,我们要的就是那能落地的部分。<span class="em">过不了「能用」这关,就不算上线。</span></div></div>
+    <div class="pt-row reveal"><span class="pn">4</span><div><b>价值在迁移。</b>人从「执行得多快」,变成「<span class="em">能定义、能调好、还能让别人用上多少 skill</span>」。</div></div>
+  </div>
+
+  <div class="talk reveal">
+    <div class="tlab">现场讨论</div>
+    <p>评审「能用」的标准,谁来定?一个 skill 满足什么条件,才算可以上 JoyAgent、推给全组?<b>把验收门槛先约出来。</b></p>
+  </div>
+</section>
+
+<!-- 04 讨论 -->
+<section class="slide" id="s4">
+  <div class="reveal">
+    <div class="eyebrow">04 / 一起定下来</div>
+    <h2 class="head">今天想和大家碰定这几件事</h2>
+    <p class="lede">不预设答案,这页就是议程。重点是 Q4 —— 能不能定下一个跑得动、又长得大的目标。</p>
+  </div>
+
+  <div class="qlist">
+    <div class="q reveal"><div class="qn">Q1</div><div class="qt">6 类工作里,哪一类第一个 skill 化?<span>选高频、规则清楚、收益看得见的那个先动。</span></div></div>
+    <div class="q reveal"><div class="qn">Q2</div><div class="qt">skill 谁来建、谁来维护?<span>怎么从个人手艺,变成全组能共享、能交接的公共资产。</span></div></div>
+    <div class="q reveal"><div class="qn">Q3</div><div class="qt">怎么从「乱装工具」转向「带目标建 skill」?<span>需要怎样的统一约定,避免各装各的、各玩各的。</span></div></div>
+    <div class="q spot reveal">
+      <div class="qn">Q4</div>
+      <div class="qt">试点怎么定目标 —— 既跑得通,又能长大?
+        <div class="sub-pts">
+          <div class="sp"><b>目标可量化:</b>用什么指标证明它「能用」且「省了事」?(某环节耗时↓X% / 人均产出↑ / 错误率↓)</div>
+          <div class="sp"><b>扩展性:</b>第一个 skill 跑通后,怎么从 1 个场景 → 1 类工作 → 全组复用?谁负责把它「长」出去?</div>
+          <div class="sp"><b>落地建议:</b>选 1 个场景,2 周内做出可上 JoyAgent 的最小 skill,定 1 个量化指标验收。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="endline reveal">工具已经躺在那了。<br>真正的问题是 —— 我们拿它 <span class="acc">沉淀出什么</span>,又能让 <span class="acc">多少人用上</span>。</div>
+</section>
+
+<footer>
+  <span>// 材料仅作内部讨论使用</span>
+  <span>工具目录见 jdcloud.com 人工智能模块</span>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:.12, rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal').forEach((el,i)=>{
+    el.style.transitionDelay = Math.min(i%6,5)*40 + 'ms';
+    io.observe(el);
+  });
+  const navLinks = [...document.querySelectorAll('.nav a')];
+  const sections = navLinks.map(a=>document.getElementById(a.dataset.s)).filter(Boolean);
+  const navIo = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ const id=e.target.id; navLinks.forEach(a=>a.classList.toggle('active', a.dataset.s===id)); } });
+  },{threshold:.4});
+  sections.forEach(s=>navIo.observe(s));
+</script>
+</body>
+</html>
